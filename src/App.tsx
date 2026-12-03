@@ -337,7 +337,7 @@ function AttentionList() {
                   return (
                     <li className={`${redLineItems.has(item) ? "red-line" : ""}${isFoodChecklist ? " checklist-item" : ""}`} key={item}>
                       {isFoodChecklist ? (
-                        <button type="button" aria-pressed={isCompleted} onClick={() => toggleFoodItem(id)}>
+                        <button className="mc-button" type="button" aria-pressed={isCompleted} onClick={() => toggleFoodItem(id)}>
                           <span className="check-box">{isCompleted ? <Check aria-hidden="true" /> : null}</span>
                           <strong>{item}</strong>
                         </button>
@@ -371,7 +371,7 @@ function PreparationPage({ completed, onToggle }: { completed: string[]; onToggl
         <ul className="checklist">
           {preparationItems.map((item) => {
             const isCompleted = completed.includes(item.id);
-            return <li key={item.id}><button type="button" aria-pressed={isCompleted} onClick={() => onToggle(item.id)}><span className="check-box">{isCompleted ? <Check aria-hidden="true" /> : null}</span><strong>{item.label}</strong></button></li>;
+            return <li key={item.id}><button className="mc-button" type="button" aria-pressed={isCompleted} onClick={() => onToggle(item.id)}><span className="check-box">{isCompleted ? <Check aria-hidden="true" /> : null}</span><strong>{item.label}</strong></button></li>;
           })}
         </ul>
       </section>
@@ -383,7 +383,7 @@ function PreparationPage({ completed, onToggle }: { completed: string[]; onToggl
             const isCompleted = completed.includes(id);
             return (
               <article key={app.name}>
-                <button className="app-check" type="button" aria-pressed={isCompleted} onClick={() => onToggle(id)} aria-label={`${isCompleted ? "取消完成" : "標示已安裝"}：${app.name}`}><span className="check-box">{isCompleted ? <Check aria-hidden="true" /> : null}</span></button>
+                <button className="mc-button app-check" type="button" aria-pressed={isCompleted} onClick={() => onToggle(id)} aria-label={`${isCompleted ? "取消完成" : "標示已安裝"}：${app.name}`}><span className="check-box">{isCompleted ? <Check aria-hidden="true" /> : null}</span></button>
                 <div><strong>{app.name}</strong><p>{app.purpose}</p></div>
                 <a href={androidAppUrl(app.packageName)}><ExternalLink aria-hidden="true" />開啟</a>
               </article>
@@ -694,7 +694,7 @@ export function App({ now }: AppProps) {
   return (
     <div className="app-shell" data-weather={weatherMode}>
       <main className="app-main">
-        {updateAvailable ? <aside className="update-notice" role="status"><span><strong>新版行程已準備好</strong>更新不會清除勾選進度。</span><button type="button" onClick={() => window.dispatchEvent(new Event("busan-apply-update"))}>立即更新</button></aside> : null}
+        {updateAvailable ? <aside className="update-notice" role="status"><span><strong>新版行程已準備好</strong>更新不會清除勾選進度。</span><button className="mc-button" type="button" onClick={() => window.dispatchEvent(new Event("busan-apply-update"))}>立即更新</button></aside> : null}
         {tab === "today" ? (
           <section>
             <header className="route-header">
@@ -725,11 +725,11 @@ export function App({ now }: AppProps) {
               </div>
               <footer className="weather-footer">
                 <span>{forecast ? `${weatherIsStale ? "離線資料 · " : ""}更新 ${new Date(forecast.updatedAt).toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Seoul" })}` : "尚無天氣資料"}</span>
-                <button type="button" onClick={() => setWeatherRefreshKey((current) => current + 1)}><RotateCcw aria-hidden="true" />重新整理</button>
+                <button className="mc-button" type="button" onClick={() => setWeatherRefreshKey((current) => current + 1)}><RotateCcw aria-hidden="true" />重新整理</button>
               </footer>
             </section>
 
-            <button className="itinerary-mode-button" data-mode={weatherMode} type="button" onClick={toggleWeather} aria-label={weatherMode === "sunny" ? "切換為雨天行程" : "切換為晴天行程"}>
+            <button className="mc-button itinerary-mode-button" data-mode={weatherMode} type="button" onClick={toggleWeather} aria-label={weatherMode === "sunny" ? "切換為雨天行程" : "切換為晴天行程"}>
               {weatherMode === "sunny" ? <Sun aria-hidden="true" /> : <Umbrella aria-hidden="true" />}
               <span><strong>目前使用{weatherMode === "sunny" ? "晴天" : "雨天"}行程</strong><small>點擊切換為{weatherMode === "sunny" ? "雨天" : "晴天"}</small></span>
             </button>
@@ -738,7 +738,7 @@ export function App({ now }: AppProps) {
               <aside className="departure-note">
                 <CalendarDays aria-hidden="true" />
                 <div><strong>距離出發 {daysUntilTrip} 天</strong><span>先確認 App、網路與交通卡。</span></div>
-                <button type="button" onClick={() => setTab("preparation")}>查看準備</button>
+                <button className="mc-button" type="button" onClick={() => setTab("preparation")}>查看準備</button>
               </aside>
             ) : null}
 
@@ -762,25 +762,25 @@ export function App({ now }: AppProps) {
                 <aside className="daily-taste-note" aria-label="今日順路吃買">
                   <strong>順路吃買</strong>
                   <span>{dailyTasteTips[selectedDay.date]?.join(" · ")}</span>
-                  <button type="button" onClick={() => setTab("attention")}>10＋10</button>
+                  <button className="mc-button" type="button" onClick={() => setTab("attention")}>10＋10</button>
                 </aside>
                 <div className="travel-actions">
                   <a className="primary-action" href={naverMapUrl(destination)}><Navigation aria-hidden="true" />NAVER Map</a>
                   <a href={uberUrl(destination)}><ExternalLink aria-hidden="true" />Uber</a>
-                  <button type="button" onClick={openKride}><Copy aria-hidden="true" />k.ride</button>
+                  <button className="mc-button" type="button" onClick={openKride}><Copy aria-hidden="true" />k.ride</button>
                 </div>
                 {destination.address !== hotel.address ? <a className="hotel-link" href={naverMapUrl(hotel)}><MapPin aria-hidden="true" />返回飯店</a> : null}
-                {krideStatus === "copied" ? <p className="action-status" role="status"><Check aria-hidden="true" />地址已複製，請貼到 k.ride。</p> : null}
-                {krideStatus === "error" ? <p className="action-status error" role="alert">無法複製，請長按上方韓文地址。</p> : null}
+                {krideStatus === "copied" ? <p className="mc-status action-status" role="status"><Check aria-hidden="true" />地址已複製，請貼到 k.ride。</p> : null}
+                {krideStatus === "error" ? <p className="mc-status action-status error" role="alert">無法複製，請長按上方韓文地址。</p> : null}
                 <div className="progress-actions">
-                  <button type="button" onClick={() => advance(false)}>下一步</button>
-                  <button type="button" onClick={() => advance(true)}>略過</button>
+                  <button className="mc-button" type="button" onClick={() => advance(false)}>下一步</button>
+                  <button className="mc-button" type="button" onClick={() => advance(true)}>略過</button>
                 </div>
               </section>
             ) : null}
 
             <figure className="route-figure">
-              <button ref={routeOpenButtonRef} type="button" onClick={() => setRouteImageExpanded(true)} aria-label="放大今日交通路線圖">
+              <button className="mc-button" ref={routeOpenButtonRef} type="button" onClick={() => setRouteImageExpanded(true)} aria-label="放大今日交通路線圖">
                 <img src={routeImages[selectedDay.date]} alt={`${selectedDay.title}交通路線圖`} />
                 <span><Maximize2 aria-hidden="true" />點擊放大</span>
               </button>
@@ -791,7 +791,7 @@ export function App({ now }: AppProps) {
               <div className="section-heading compact">
                 <p className="station-code">TODAY ROUTE</p>
                 <h2>{day.title}</h2>
-                {manualCurrent !== null ? <button className="text-button" type="button" onClick={restoreAutomatic}><RotateCcw aria-hidden="true" />恢復自動</button> : <span className="auto-status">依韓國時間自動判斷</span>}
+                {manualCurrent !== null ? <button className="mc-button text-button" type="button" onClick={restoreAutomatic}><RotateCcw aria-hidden="true" />恢復自動</button> : <span className="auto-status">依韓國時間自動判斷</span>}
               </div>
               <ol className="timeline">
                 {day.items.map((item, index) => {
@@ -799,18 +799,18 @@ export function App({ now }: AppProps) {
                   const isSkipped = skippedProgress[weatherMode].includes(index);
                   return (
                     <li key={`${day.date}-${weatherMode}-${index}`} data-current={isCurrent} data-skipped={isSkipped}>
-                      <button type="button" onClick={() => setCurrent(index)} aria-label={`設為目前行程：${item.label}`}>
+                      <button className="mc-button" type="button" onClick={() => setCurrent(index)} aria-label={`設為目前行程：${item.label}`}>
                         <span className="timeline-marker">{isCurrent ? <Navigation aria-hidden="true" /> : <span />}</span>
                         <time>{item.time ?? "--:--"}</time>
                         <strong>{item.label}</strong>
-                        {isCurrent ? <span className="status-label">目前</span> : null}
-                        {isSkipped ? <span className="status-label muted">已略過</span> : null}
+                        {isCurrent ? <span className="mc-badge status-label">目前</span> : null}
+                        {isSkipped ? <span className="mc-badge status-label muted">已略過</span> : null}
                       </button>
                     </li>
                   );
                 })}
               </ol>
-              <button className="text-button reset-button" type="button" onClick={resetToday}><RotateCcw aria-hidden="true" />重設今日進度</button>
+              <button className="mc-button text-button reset-button" type="button" onClick={resetToday}><RotateCcw aria-hidden="true" />重設今日進度</button>
             </section>
           </section>
         ) : null}
@@ -843,14 +843,14 @@ export function App({ now }: AppProps) {
       </main>
 
       <nav className="bottom-nav" aria-label="主要導覽">
-        <button type="button" aria-current={tab === "today" ? "page" : undefined} onClick={() => setTab("today")}><Navigation aria-hidden="true" />今天</button>
-        <button type="button" aria-current={tab === "itinerary" ? "page" : undefined} onClick={() => setTab("itinerary")}><Map aria-hidden="true" />行程</button>
-        <button type="button" aria-current={tab === "attention" ? "page" : undefined} onClick={() => setTab("attention")}><ListChecks aria-hidden="true" />注意</button>
-        <button type="button" aria-current={tab === "preparation" ? "page" : undefined} onClick={() => setTab("preparation")}><ClipboardCheck aria-hidden="true" />行前</button>
+        <button className="mc-button" type="button" aria-current={tab === "today" ? "page" : undefined} onClick={() => setTab("today")}><Navigation aria-hidden="true" />今天</button>
+        <button className="mc-button" type="button" aria-current={tab === "itinerary" ? "page" : undefined} onClick={() => setTab("itinerary")}><Map aria-hidden="true" />行程</button>
+        <button className="mc-button" type="button" aria-current={tab === "attention" ? "page" : undefined} onClick={() => setTab("attention")}><ListChecks aria-hidden="true" />注意</button>
+        <button className="mc-button" type="button" aria-current={tab === "preparation" ? "page" : undefined} onClick={() => setTab("preparation")}><ClipboardCheck aria-hidden="true" />行前</button>
       </nav>
       {routeImageExpanded ? (
         <div className="route-lightbox" role="dialog" aria-modal="true" aria-label="放大的今日交通路線圖">
-          <button ref={routeCloseButtonRef} type="button" onClick={() => { setRouteImageExpanded(false); routeOpenButtonRef.current?.focus(); }} aria-label="關閉放大路線圖"><X aria-hidden="true" />關閉</button>
+          <button className="mc-button" ref={routeCloseButtonRef} type="button" onClick={() => { setRouteImageExpanded(false); routeOpenButtonRef.current?.focus(); }} aria-label="關閉放大路線圖"><X aria-hidden="true" />關閉</button>
           <img src={routeImages[selectedDay.date]} alt={`${selectedDay.title}交通路線圖`} />
         </div>
       ) : null}
